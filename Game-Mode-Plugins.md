@@ -43,7 +43,7 @@ it is launched. Settings are kept when a game is turned off.
     rebuilds deckard's gamescope (same commit, e383171f) with Valve's SGSR 1 backport from
     3.16.29, so Steam's "Sharp" runs Qualcomm's Snapdragon GSR 1 followed by RCAS; our 0009
     adds `gamescopectl steam_sharp_filter fsr|sgsr|…` to choose what Sharp runs (default sgsr).
-    Built, not yet run on the device.
+    Verified on the Portal.
   - **OptiScaler (DX11/DX12 games with DLSS, FSR 2+ or XeSS)**: the game's upscaler inputs go
     to a temporal upscaler chosen in the panel: **SGSR 2** (Qualcomm, tuned for Adreno; the
     default), **Arm ASR** (Arm's FSR 2.2-derived mobile upscaler, balanced or quality preset)
@@ -60,7 +60,7 @@ it is launched. Settings are kept when a game is turned off.
     `packages/directx-shader-compiler` (build-time only; built with CMake's own flags, since
     with makepkg's it segfaults). Tested with Deep Rock Galactic (DX12, DLSS through
     Streamline, NVIDIA spoofing on): SGSR 2 1279×720 → 1920×1080 at DLSS Quality, ~2.2 ms/frame
-    GPU (~13% of a 60 fps frame). ASR and FSR 2.2 are built, not yet run on the device. DX11
+    GPU (~13% of a 60 fps frame). ASR and FSR 2.2 are verified on the Portal too. DX11
     games use the 11-on-12 bridge; Vulkan games always get SGSR 2 (the Vulkan SGSR 2 shaders are
     precompiled SPIR-V without 0001/0002, and untested). FSR 3.1+ and XeSS are loaded from
     AMD's/Intel's own DLLs at runtime, which aren't shipped. Turning it on copies OptiScaler
