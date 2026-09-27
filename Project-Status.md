@@ -24,8 +24,8 @@ What works, what is built but not yet tried on hardware, and what is still to do
       + Power plugin (per-game fan curve, core parking), in Steam's own Performance panel, on the charger
       and on battery. No charge limit: the charger firmware doesn't support it
 - [x] Desktop Mode Power applet (system tray: profile, TDP, GPU clock, fan, CPU cores)
-- [x] Suspend: s2idle (wake sources, rsinput/Wi-Fi/panel resume); drain 6% over 8 hours idle (about 0.75% per hour),
-      about 2% per hour with a game suspended
+- [x] Suspend: s2idle (wake sources, rsinput/Wi-Fi/panel resume); under 1 W draw idle (6% battery over 8 hours),
+      about 2 W with a game suspended
 - [x] Mirror the pinned deckard repos locally (Valve prunes snapshots; the hotfix repo isn't a snapshot at all): `scripts/mirror-repos.sh`
 
 ## Built, not yet tested on hardware
