@@ -14,8 +14,20 @@ for a game started from the desktop, and again to turn it back on.
 | D-pad | arrow keys | L1 | Escape |
 | Start | application menu | Select | Overview |
 
+Buttons go by their labels: on the [[AYN Thor]], whose face buttons are labelled
+Nintendo-style (A on the right, B at the bottom), A is still left click and B right click. Each
+device's layout is `FACE_BUTTONS` in its `device.conf`.
+
 The on-screen keyboard also pops up by itself whenever a text field gets focus
 (`KWIN_IM_SHOW_ALWAYS=1`), and from the keyboard icon in the system tray.
+
+## Firefox
+Firefox plays video on the SoC's hardware video decoder (H.264, HEVC, VP9 and AV1, YouTube
+included), which uses far less CPU and battery than decoding in software. That needs Firefox
+started through Kettle's launcher, which its menu entry and `firefox` on the command line both
+use; `/usr/lib/firefox/firefox` started directly decodes in software. `about:support`'s Media
+section shows what it uses. How it works:
+[docs/THOR.md](https://github.com/kettlelinux/kettlelinux/blob/main/docs/THOR.md#firefoxs-hardware-video-decoding).
 
 ## Kettle Welcome and Gaming Extras
 `kettle-welcome` is our own Kirigami app (`packages/kettle-welcome/src`), the desktop's welcome
@@ -39,6 +51,7 @@ Pages, in a sidebar:
   (`flatpak --user`, no password). `welcome-flatpak` runs the installs as a transient systemd
   user unit, so they finish even if the window is closed. Also in the menu as **Gaming Extras**
   (`kettle-welcome --page extras`).
+- **Android**: add Android games to Steam, list and remove them ([[Android Games]])
 - **System**: Kettle Installer (internal storage), Discover, System Monitor, battery, about
 
 `kettle-welcome --screenshot DIR` saves every page as `DIR/<page>.png` and quits (for checking
