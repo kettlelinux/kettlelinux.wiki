@@ -8,10 +8,11 @@ scripts/build-image.sh       # reads WIFI_SSID/WIFI_PSK/SSH_PUBKEY/KETTLE_UPDATE
 ```
 
 **Which device:** `KETTLE_DEVICE=<name>` picks a directory under `device/` (`odin2portal`, the
-default, or `thor`); it can also go in `local.env`. Each build is for one device:
+default, `thor` or `rp5`); it can also go in `local.env`. Each build is for one device:
 `out/kettle-BUILDID-<device>.{img,raucb,castr}`. The Thor needs a few more packages built first
 (its firmware, audio profile and Plasma Mobile), listed in
-[docs/THOR.md](https://github.com/kettlelinux/kettlelinux/blob/main/docs/THOR.md#building).
+[docs/THOR.md](https://github.com/kettlelinux/kettlelinux/blob/main/docs/THOR.md#building), and the RP5 its U-Boot,
+firmware and audio profile, in [docs/RP5.md](https://github.com/kettlelinux/kettlelinux/blob/main/docs/RP5.md#building).
 
 **Releasing** (for each device):
 ```sh
@@ -21,7 +22,9 @@ scripts/upload-update.sh                                       # upload the upda
 scripts/upload-image.sh out/kettle-BUILDID-<device>.img.xz    # the SD card image, for kettlelinux.org
 ```
 Every build ID is used once, across all devices: the update server tool refuses a second release
-with the same build ID even for another device, so the Portal and the Thor get e.g. `.2` and `.3`.
+with the same build ID even for another device, so the Portal, the Thor and the RP5 get e.g. `.3`, `.4` and `.5`.
+`KETTLE_CRASH_URL` (in `local.env`) gives the image the Crash Reports plugin's Share button; `upload-image.sh` announces
+each new image on Discord when `KETTLE_DISCORD_WEBHOOK` is set.
 `KETTLE_RELEASE=1` leaves out `local.env`'s Wi-Fi, SSH key and password and turns SSH off by
 default. The website shows each device's newest image with its release notes,
 `releases/<device>/<buildid>.md`.

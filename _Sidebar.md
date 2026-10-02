@@ -2,6 +2,7 @@
 
 **Devices**
 - [[AYN Thor]]
+- [[Retroid Pocket 5]]
 
 **Using Kettle**
 - [[Desktop Mode]]
@@ -9,6 +10,7 @@
 - [[Power, Clocks and Fan|Power-Clocks-and-Fan]]
 - [[Games Outside Steam]]
 - [[Android Games]]
+- [[Crash Reports]]
 - [[Suspend]]
 
 **Development**

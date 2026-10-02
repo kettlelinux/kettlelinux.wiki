@@ -1,4 +1,4 @@
-What works, what is built but not yet tried on hardware, and what is still to do. `[x]` means verified on a Portal; the Thor has [its own section](#ayn-thor).
+What works, what is built but not yet tried on hardware, and what is still to do. `[x]` means verified on a Portal; the Thor and the Retroid Pocket 5 have their own sections.
 
 ## Verified on hardware
 - [x] Kernel 7.2.7 + 82 patches builds; Portal DTB with panel (ICNA3512), rsinput gamepad,
@@ -30,12 +30,15 @@ What works, what is built but not yet tried on hardware, and what is still to do
 - [x] Plasma 6.2.5 volume and network applets, System Monitor and Info Center (deckard shipped 6.0.4, or
       builds that didn't start)
 - [x] Image updates: a signed bundle installs into the other slot and boots, with slot fallback
-      (`rauc install` over SSH on an internal install, 20260929.1); releases published to the update server since 20260927
+      (`rauc install` over SSH on an internal install, 20260929.1); Steam's *Check for updates* installed the
+      published 20260929.2 and 20261001.1 on an internal install
 - [x] Mirror the pinned deckard repos locally (Valve prunes snapshots; the hotfix repo isn't a snapshot at all): `scripts/mirror-repos.sh`
 
 ## Built, not yet tested on hardware
 - [ ] Firefox hardware video decoding (iris: H.264, HEVC, VP9, AV1) through `ffmpeg-v4l2`: checked on a Thor,
       which has the same decoder, not yet on a Portal
+- [ ] Crash reports ([[Crash Reports]]): kettle-crashd, Quick Access > Crash Reports, sharing to crash.kettlelinux.org
+- [ ] microSD libraries: a card put in is mounted and added to Steam as a library
 - [ ] Games outside Steam ([[Games Outside Steam]]): ARM64EC Wine + FEX + DXVK/vkd3d-proton, Lutris, Heroic
 
 ## AYN Thor
@@ -47,14 +50,28 @@ profile, power description and update stream ([[AYN Thor]], [docs/THOR.md](https
 - [x] Controller (InputPlumber, Deck target, AYN key); TDP limit on the charger; kernel fan curve
 - [x] Suspend: staged test and a 5-cycle `systemctl suspend` soak
 - [x] Firefox hardware video decoding: H.264, VP9 and AV1 files, YouTube in VP9 and AV1
-- [ ] The bottom screen in Game Mode: leased to its own gamescope with Plasma Mobile's shell; Quick Access > Screens
-- [ ] ROCKNIX ABL boot, faster microSD mode (SDR104), headphones, lid, power on battery, internal install
+- [x] Each touchscreen on its own screen in the desktop
+- [x] Internal install (running on one)
+- [ ] The bottom screen in Game Mode: leased to its own gamescope with Plasma Mobile's shell and the Performance app;
+      Quick Access > Screens
+- [ ] ROCKNIX ABL boot, faster microSD mode (SDR104), lid and power button by hand, headphones, power on battery
+
+## Retroid Pocket 5
+Snapdragon 865 (SM8250): the first device on another SoC, with its own kernel patches (`21-sm8250`) and config
+fragment, U-Boot, firmware, audio profile, controller profile and power description
+([[Retroid Pocket 5]], [docs/RP5.md](https://github.com/kettlelinux/kettlelinux/blob/main/docs/RP5.md)).
+- [x] Boots from SD through Retroid's U-Boot (`fastboot boot`); display (CH13726A), GPU and Vulkan (Adreno 650), gamepad,
+      touchscreen, speakers, Wi-Fi, Bluetooth, microSD at SDR104
+- [x] GPU DDR bandwidth votes, and the GPU overclock to 750 MHz with ACD, in a game
+- [ ] A Visionox unit and the `visionox` marker file; ROCKNIX's ABL; internal install; sleep; rumble; headphones and
+      DisplayPort audio; power on battery; charger readings
 
 ## Multiple devices
 - [x] One set of sources, one image per device: `device/<name>/` holds what is only that device's (settings,
       overlay, packages); shared scripts read the device's settings instead of checking which device they run on
       ([docs/PORTING.md](https://github.com/kettlelinux/kettlelinux/blob/main/docs/PORTING.md))
 - [x] Separate update streams (RAUC compatible and update variant per device) and per-device downloads
+- [x] Devices on different SoCs from one kernel build (SM8550 and SM8250 patch directories and config fragments)
 
 ## To do
 - [ ] Package the kernel ourselves (inputplumber + AYN mapping, firmware, gamescope and the ALSA UCM for
