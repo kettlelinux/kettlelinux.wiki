@@ -2,6 +2,7 @@
 
 **Devices**
 - [[AYN Thor]]
+- [[AYN U-Boot]]
 - [[Retroid Pocket 5]]
 
 **Using Kettle**

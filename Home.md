@@ -3,6 +3,7 @@ Welcome to the Kettle Linux wiki. Kettle Linux is a SteamOS-like distro for the 
 **Devices**
 - AYN Odin 2 Portal: the device Kettle started on
 - [[AYN Thor]]: two screens; public test builds since 20260929.3
+- [[AYN U-Boot]]: download AYN's U-Boot for the Portal and Thor, if the `loader` partition was erased
 - [[Retroid Pocket 5]]: Snapdragon 865; first public test build 20261001.5
 
 Each device gets its own image and its own updates, built from the same sources.
