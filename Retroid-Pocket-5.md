@@ -5,7 +5,7 @@ The RP5 starts Kettle from the SD card through a U-Boot, not through a bootloade
 - **Retroid's U-Boot**, flashed once to the `loader` partition from a computer in fastboot mode (`fastboot flash loader u-boot-rp5.img`, the file is on the card's KETTLE partition). It keeps the A/B fallback for updates.
 - **ROCKNIX's ABL**, if you already have it for ROCKNIX, Batocera or Knulli. No A/B fallback there.
 
-The step-by-step guide is [INSTALL-RP5.md](https://github.com/kettlelinux/kettlelinux/blob/main/docs/INSTALL-RP5.md).
+The step-by-step guide is [INSTALL-RP5.md](https://github.com/kettlelinux/kettlelinux/blob/main/docs/INSTALL-RP5.md). On Windows, if `fastboot devices` lists nothing, install Google's USB driver: the steps are on [[AYN U-Boot]] and are the same for the RP5.
 
 **Two screens exist.** Newer RP5s have a Visionox panel instead of the CH13726A, and nothing can tell them apart before the panel's driver runs: the wrong one leaves the screen black. If yours stays black, put an empty file named `visionox` on the card's KETTLE partition from a computer, and Kettle starts with the Visionox's devicetree.
 
