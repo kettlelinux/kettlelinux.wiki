@@ -39,6 +39,13 @@ What works, what is built but not yet tried on hardware, and what is still to do
       which has the same decoder, not yet on a Portal
 - [ ] Crash reports ([[Crash Reports]]): kettle-crashd, Quick Access > Crash Reports, sharing to crash.kettlelinux.org
 - [ ] microSD libraries: a card put in is mounted and added to Steam as a library
+- [x] Steam UI at 60 Hz with no game open, and 60 Hz under a 30/60 fps cap (gamescope 0019-0021): Steam UI idle
+      1.58 -> 1.45 W; the boot GPU bus vote dropped once the GMU votes (1.8 -> 1.62 W); USB controller runtime PM
+- [x] Lights plugin and kettle-ledd: stick rings and the Portal's power button light (modes, charging; sleep checked for the power light)
+- [x] AYN's U-Boot in the loader partition (`u-boot-ayn`)
+- [ ] Game Settings ([[Game Mode Plugins]]) and the game database: checked on a Thor; engine detection, FEX
+      suggestions, verified settings applied automatically
+- [ ] Native ARM64 games ([[Native ARM64 Games]]): Terraria on Mono and Stardew Valley on .NET, checked on a Thor
 - [ ] Games outside Steam ([[Games Outside Steam]]): ARM64EC Wine + FEX + DXVK/vkd3d-proton, Lutris, Heroic
 
 ## AYN Thor

@@ -1,4 +1,4 @@
-Kettle ships Decky Loader with its own plugins. Every enhancement is off by default and turned on per game.
+Kettle ships Decky Loader with its own plugins: Frame Generation, Upscaling, Game Settings, Lights, Power, Crash Reports ([[Crash Reports]]) and Welcome. Every enhancement is off by default and turned on per game.
 
 Decky Loader runs natively (system Python, `plugin_loader.service`) with its self-updater
 patched out; our plugins sit in `/usr/share/decky/plugins` and are linked into
@@ -22,7 +22,9 @@ it is launched. Settings are kept when a game is turned off.
   flow scale 0.5) and Deep Rock Galactic, and on a desktop RADV GPU (Vulkan validation and
   sync validation clean, 8- and 10-bit swapchains).
 
-  On/off, multiplier 2–4×, flow scale (0.5 by default: 0.8 doubles the motion cost on the
+  On/off; multiplier **Auto** (the layer picks the fewest generated frames that fill the
+  display, and paces the game itself), 2× or 3×; **Low latency** (holds the game until its
+  previous frame is on screen: less input lag, may lower the frame rate); flow scale (0.5 by default: 0.8 doubles the motion cost on the
   Adreno 740 for no visible gain), V-Sync (FIFO) pacing, swapchain image count, gamescope WSI
   bypass. Settings live in the plugin's `games.json`. Multiplier and flow scale apply live.
   The base frame rate is capped
@@ -78,6 +80,29 @@ it is launched. Settings are kept when a game is turned off.
     Galactic, FSR 3.1 cost ~3.9 ms/frame more than SGSR 2 and looked the same; its frame
     generation ran (FfxApi FG 3.1.6) but felt choppy, so the Frame Generation plugin remains
     the recommended way to generate frames.
+- **Game Settings**: per-game compatibility settings, so a game can be got running without
+  typing launch options. For the selected game: the Proton version; presets (FEX fastest /
+  safer / most accurate, DirectX 11 and 12 GPU checks, GPU hangs); every FEX, DXVK, vkd3d,
+  Turnip and Proton option in one catalog; custom variables and DLL overrides; saved profiles to
+  reuse on other games; and Kettle's own game fixes, shown and undoable. It only takes out the
+  launch options it wrote, and puts back what was there before.
+  - **Engine**: what the game is built on (Unity, Unreal, Source, Godot, GameMaker, RPG Maker,
+    .NET and more), Windows or native Linux build, and Easy Anti-Cheat / BattlEye, found from the
+    files in its install folder. FEX settings that suit the engine are suggested, applied only
+    when the player picks Apply.
+  - **Run natively on ARM64**, for the Linux builds of FNA, XNA, MonoGame and .NET games: the
+    game's own code runs on ARM64 instead of its x86-64 build under FEX ([[Native ARM64 Games]]).
+  - **The game database** (games.kettlelinux.org): settings that worked can be shared after 5
+    minutes of play with them, and other players apply them and vote. **Use verified settings
+    automatically** (off by default) applies the best verified entry for this device type to
+    games the player hasn't changed.
+  Details: [docs/GAME-DATABASE.md](https://github.com/kettlelinux/kettlelinux/blob/main/docs/GAME-DATABASE.md).
+- **Lights**: the RGB rings around the sticks on all three devices, and the Portal's light by
+  the power button (`kettle-ledd`, `packages/kettle-leds`). Sticks: off, a color for both or each,
+  the battery level (red to green, pulsing while charging, blinking at 10% or below), breathe or
+  rainbow, with brightness and speed. Power light (Portal): the battery level, charging, a color
+  or off. They run in Desktop Mode too; asleep, the stick rings turn off and the power light dims
+  to 1%.
 - **Welcome**: a full-screen page that opens once, on the first Game Mode boot (a tour of
   Kettle, Game Mode and the desktop mode controls), then stays reachable from its Quick
   Access panel. Its Welcome tab has **Start up in**: Game Mode (the default) or Desktop,

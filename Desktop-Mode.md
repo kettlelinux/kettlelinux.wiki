@@ -29,6 +29,15 @@ use; `/usr/lib/firefox/firefox` started directly decodes in software. `about:sup
 section shows what it uses. How it works:
 [docs/THOR.md](https://github.com/kettlelinux/kettlelinux/blob/main/docs/THOR.md#firefoxs-hardware-video-decoding).
 
+## The desktop in Game Mode
+**Desktop** in Steam's library opens Desktop Mode's Plasma inside Game Mode, as a Steam app (like
+SteamOS's Nested Desktop): the same settings, apps and files, and no session switch. The Steam
+button goes back to Steam with the desktop still running; logging out, its **Return to Gaming
+Mode** icon or Steam's **Exit Game** closes it. It runs on a session bus of its own, so Desktop
+Mode's services (the desktop controller among them) stay off: Steam Input drives it with its
+own controller layout. Details:
+[docs/NESTED-DESKTOP.md](https://github.com/kettlelinux/kettlelinux/blob/main/docs/NESTED-DESKTOP.md).
+
 ## Kettle Welcome and Gaming Extras
 `kettle-welcome` is our own Kirigami app (`packages/kettle-welcome/src`), the desktop's welcome
 window and a hub to come back to: it opens on a user's first desktop login
@@ -47,6 +56,13 @@ Pages, in a sidebar:
   with this device's addresses. Release images start with SSH off.
 - **Controls**: the gamepad controls above, the on-screen keyboard, Return to Game Mode
 - **Games**: Heroic, Lutris and Steam; adding their games to Game Mode; how Windows games run
+- **Gaming Extras > Battle.net**: downloads Blizzard's installer from Blizzard, adds it to Steam
+  as "Battle.net" and sets it to Proton-CachyOS (with Valve's Proton its sign-in page shows no
+  text fields), with the launcher's hardware acceleration off. Also in Game Mode's Welcome.
+- **Gaming Extras > Proton**: installs GE-Proton and Proton-CachyOS, the community Proton builds with ARM64
+  releases, into Steam's `compatibilitytools.d` for the user (the latest release from the
+  project's GitHub, checked against its published sha512), and updates or removes them.
+  RetroArch installed from Gaming Extras is pointed at libretro's ARM64 core downloads.
 - **Gaming Extras**: optional apps, ticked and installed from Flathub for the user only
   (`flatpak --user`, no password). `welcome-flatpak` runs the installs as a transient systemd
   user unit, so they finish even if the window is closed. Also in the menu as **Gaming Extras**

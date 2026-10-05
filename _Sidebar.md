@@ -12,6 +12,7 @@
 - [[Games Outside Steam]]
 - [[Android Games]]
 - [[Crash Reports]]
+- [[Native ARM64 Games]]
 - [[Suspend]]
 
 **Development**

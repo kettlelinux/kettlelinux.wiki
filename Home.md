@@ -9,12 +9,13 @@ Welcome to the Kettle Linux wiki. Kettle Linux is a SteamOS-like distro for the 
 Each device gets its own image and its own updates, built from the same sources.
 
 **Using Kettle**
-- [[Desktop Mode]]: gamepad controls, Kettle Welcome, Gaming Extras, Firefox
-- [[Game Mode Plugins]]: Frame Generation, Upscaling, Welcome
+- [[Desktop Mode]]: the desktop in Game Mode, gamepad controls, Kettle Welcome, Gaming Extras, Battle.net, Firefox
+- [[Game Mode Plugins]]: Frame Generation, Upscaling, Game Settings, Lights, Welcome
 - [[Power, Clocks and Fan|Power-Clocks-and-Fan]]: TDP, profiles, GPU clock, fan curves, the Power applet
 - [[Games Outside Steam]]: ARM64EC Wine, FEX, DXVK/vkd3d-proton, Lutris, Heroic
 - [[Android Games]]: Android games in Steam through Lepton
 - [[Crash Reports]]: what's recorded when something crashes, and sharing a report
+- [[Native ARM64 Games]]: running .NET games' own code on ARM64 instead of under FEX
 - [[Suspend]]
 
 **Building and developing**
@@ -28,6 +29,8 @@ Each device gets its own image and its own updates, built from the same sources.
 - [System updates](https://github.com/kettlelinux/kettlelinux/blob/main/docs/UPDATES.md): A/B image updates, disk layout, update server, publishing releases
 - [Testing](https://github.com/kettlelinux/kettlelinux/blob/main/docs/TESTING.md): flashing and the hardware checklist
 - [Internal install](https://github.com/kettlelinux/kettlelinux/blob/main/docs/INTERNAL-INSTALL.md): installing next to Android, backup and restore
+- [Game Settings and the game database](https://github.com/kettlelinux/kettlelinux/blob/main/docs/GAME-DATABASE.md)
+- [Native games](https://github.com/kettlelinux/kettlelinux/blob/main/docs/NATIVE-GAMES.md)
 - [AYN Thor](https://github.com/kettlelinux/kettlelinux/blob/main/docs/THOR.md): what differs from the Portal, what has been checked on hardware
 - [Retroid Pocket 5](https://github.com/kettlelinux/kettlelinux/blob/main/docs/RP5.md): the SM8250 port, what has been checked on hardware
 - [Crash reports](https://github.com/kettlelinux/kettlelinux/blob/main/docs/CRASH-REPORTS.md): what's caught and shared, the report server
