@@ -17,9 +17,10 @@ Every Kettle card has the same file too, on the drive called **KETTLE**.
 
    **On Windows**, if `fastboot devices` lists nothing, Windows needs Google's USB driver (Windows Update sometimes installs one by itself):
    1. Download the [Google USB Driver](https://developer.android.com/studio/run/win-usb) and extract the zip.
-   2. With the device in fastboot mode and plugged in, open **Device Manager**. Right-click the device (shown as **Android** or **Unknown device**, with a yellow mark) and choose **Update driver**.
-   3. Choose **Browse my computer**, then **Let me pick from a list**, then **Have Disk**, and select `android_winusb.inf` from the extracted folder.
-   4. Pick **Android Bootloader Interface** and accept the warning. `fastboot devices` should now list the device.
+   2. With the device in fastboot mode and plugged in, open **Device Manager**. Right-click the device (usually **Android** under *Other devices*, with a yellow mark) and choose **Update driver**.
+   3. Choose **Browse my computer for drivers**, then **Let me pick from a list of available drivers on my computer** (don't enter a folder on that screen: Windows may not match the driver to the device by itself).
+   4. In the list of device types, select **Show All Devices** and click **Next**. Click **Have Disk**, then **Browse**, and select `android_winusb.inf` from the extracted folder.
+   5. Pick **Android Bootloader Interface** and accept the warning. `fastboot devices` should now list the device.
 
    You don't need a Qualcomm driver (QDLoader / 9008): that is for EDL mode, which these steps don't use.
 3. Try it without writing anything:
