@@ -20,9 +20,11 @@ What works, what is built but not yet tried on hardware, and what is still to do
 - [x] Desktop welcome: Kettle Welcome hub and Gaming Extras from Flathub
 - [x] Game Mode plugins ([[Game Mode Plugins]]): Decky Loader with Frame Generation (kettle-framegen) and
       Upscaling (gamescope FSR 1/SGSR 1; SGSR 2, Arm ASR, FSR 2.2 via OptiScaler)
+- [x] Game Stores plugin ([[Game Stores]]): Epic, GOG and Amazon sign-in, install, update and play from Steam;
+      cloud saves and DLC for Epic and GOG (tested on the Portal with one game per store)
 - [x] Power: kettle-powerd (TDP budget, profiles, GPU clock, fan control via steamos-manager remotes.d)
       + Power plugin (per-game fan curve, core parking), in Steam's own Performance panel, on the charger
-      and on battery. No charge limit: the charger firmware doesn't support it
+      and on battery. Charge limit and charge speed on the Portal, Thor and RP5, held by kettle-powerd
 - [x] Desktop Mode Power applet (system tray: profile, TDP, GPU clock, fan, CPU cores)
 - [x] Suspend: s2idle (wake sources, rsinput/Wi-Fi/panel resume); under 1 W draw idle (6% battery over 8 hours),
       about 2 W with a game suspended

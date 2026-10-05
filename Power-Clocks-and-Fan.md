@@ -23,10 +23,13 @@ the remote one and write the same files. It matches on DMI when U-Boot's EFI pro
 - **Performance profile** (PerformanceProfile1): Performance (no caps), Balanced, Powersave,
   as per-cluster CPU caps plus a GPU cap.
 - **GPU clock** (GpuPerformanceLevel1): auto, or fixed (min = max) at 220–680 MHz.
-- **Battery charge limit** (BatteryChargeLimit1): not offered. The Portal's charger
-  firmware never answers qcom_battmgr's charge-limit request (`charge_control_end_threshold`
-  writes time out after 1 s and read back 0), so `charge_limit = false` in `odin2portal.toml`.
-  The code is there for firmware that does (55–100%, charging resumes 5% below).
+- **Battery charge limit** (BatteryChargeLimit1): kettle-powerd holds the limit itself, through
+  each device's `remotes.d/kettle-power-charge.toml`. At the limit the charger powers the system
+  and the battery sits idle, and charging resumes 5% below. The Portal's and Thor's charger
+  firmware never answers qcom_battmgr's charge-limit request, but takes a fast-charge current
+  (kernel patch 40-kettle/1190, `constant_charge_current`): 0 at the limit. The RP5's PM8150B
+  gets `charge_behaviour` (inhibit-charge at the limit) and `constant_charge_current` from
+  patch 21-sm8250/0115. Stopping kettle-powerd puts charging back at the device's own current.
 - **Fan control** (FanControl1): 0 keeps the device tree curve whatever the Power plugin says.
 
 **Power plugin** (`kettle-decky-power`): what Steam has no UI for, per game or for all games,
@@ -38,7 +41,9 @@ applied while the game runs (the plugin reports the running game to kettle-power
   last level. `ExecStopPost=kettle-powerd --restore` does the same if the daemon dies;
 - the prime core on/off, 1–4 performance cores online, and a max clock per cluster;
 - a live readout (draw, battery, hottest fan zone, fan RPM, clocks, GPU busy, what Steam has
-  set), and the charge limit where the firmware has one.
+  set);
+- Battery, at the top: the charge limit, a charge speed (Fast, Balanced or Slow) and a Custom
+  charge current slider.
 
 **Power applet** (`kettle-power-applet`, Desktop Mode): Power (a speedometer) in Plasma's
 system tray, in by default, with a readout, the profile, TDP limit and GPU clock Steam has

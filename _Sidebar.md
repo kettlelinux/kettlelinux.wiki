@@ -9,6 +9,7 @@
 - [[Desktop Mode]]
 - [[Game Mode Plugins]]
 - [[Power, Clocks and Fan|Power-Clocks-and-Fan]]
+- [[Game Stores]]
 - [[Games Outside Steam]]
 - [[Android Games]]
 - [[Crash Reports]]
