@@ -44,6 +44,13 @@ applied while the game runs (the plugin reports the running game to kettle-power
   set);
 - Battery, at the top: the charge limit, a charge speed (Fast, Balanced or Slow) and a Custom
   charge current slider.
+- Fan while charging asleep (Battery section, off by default): a fan speed kettle-powerd writes to
+  pwm-fan's `pwm1_sleep_charging` (kernel 40-kettle/1300), used only while the device charges in
+  s2idle; offered where the kernel has the attribute;
+- Screen (Portal, and the Thor's top screen): a 120 Hz switch. The rates come from the device's
+  `/usr/lib/kettle/refresh-rates`; gamescope holds the chosen rate (`refresh_hz`, gamescope patch
+  0023) in games and the Steam UI alike, and off (60 Hz) uses less power. The Thor's bottom
+  screen runs at 60 or 30 Hz from Quick Access > Screens.
 
 **Power applet** (`kettle-power-applet`, Desktop Mode): Power (a speedometer) in Plasma's
 system tray, in by default, with a readout, the profile, TDP limit and GPU clock Steam has
