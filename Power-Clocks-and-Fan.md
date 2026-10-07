@@ -47,10 +47,20 @@ applied while the game runs (the plugin reports the running game to kettle-power
 - Fan while charging asleep (Battery section, off by default): a fan speed kettle-powerd writes to
   pwm-fan's `pwm1_sleep_charging` (kernel 40-kettle/1300), used only while the device charges in
   s2idle; offered where the kernel has the attribute;
-- Screen (Portal, and the Thor's top screen): a 120 Hz switch. The rates come from the device's
-  `/usr/lib/kettle/refresh-rates`; gamescope holds the chosen rate (`refresh_hz`, gamescope patch
-  0023) in games and the Steam UI alike, and off (60 Hz) uses less power. The Thor's bottom
-  screen runs at 60 or 30 Hz from Quick Access > Screens.
+- Refresh rate (Portal, and the Thor's top screen), from the device's
+  `/usr/lib/kettle/refresh-rates`: the Portal has 50, 60, 100, 120, 145 and 165 Hz (kernel
+  40-kettle/1330 and 1340), the Thor 60 and 120. A picked rate is held in games and the Steam UI
+  alike (`refresh_hz`, gamescope 0023). **Auto** holds none: each stop of Steam's frame limit
+  slider runs at the rate Steam labels it with (gamescope 0024 `auto_refresh_max_hz` caps it at
+  120 Hz with no limit or in the Steam UI). 120 Hz is the default. The per-game section can give
+  a game its own rate, or Auto, held while it runs (`refresh-rates.json` in the plugin's settings).
+  The Thor's bottom screen runs at 60 or 30 Hz from Quick Access > Screens;
+- Auto TDP (per game, off by default): kettle-powerd lowers the CPU budget ladder and GPU caps
+  while the game holds Steam's frame rate limit (or the refresh rate without one), reading the
+  frame rate from mangoapp, and raises a cap as soon as the game falls short (2 s under 95% of the
+  target) on a unit at its limit. A step that made the game fall short is kept off for 60 s,
+  doubling up to 4 min. Steam's TDP limit still applies on top. Skyrim at 60 fps on a Portal:
+  5.2 W, against 6.4-7.0 W on Balanced.
 
 **Power applet** (`kettle-power-applet`, Desktop Mode): Power (a speedometer) in Plasma's
 system tray, in by default, with a readout, the profile, TDP limit and GPU clock Steam has
@@ -67,6 +77,9 @@ has settings of its own, as a game has in Game Mode:
 It's our own Plasma applet (`package/`, QML) with a small C++ backend (`src/`, QML module
 `org.kettle.private.power`) that talks to kettle-powerd over D-Bus; `KETTLE_POWER_BUS=session`
 points it at a kettle-powerd on the session bus, as the daemon itself has for testing.
+
+steamos-manager 26.4.1 deadlocks when a remote interface's service restarts, so kettle-powerd's
+`ExecStartPost` restarts each logged-in user's steamos-manager; Steam follows the new one.
 
 Debugging: `busctl introspect org.kettlelinux.Power1 /org/kettlelinux/Power1`,
 `busctl call org.kettlelinux.Power1 /org/kettlelinux/Power1 org.kettlelinux.Power1 GetStatus`,
