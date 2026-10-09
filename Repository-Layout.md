@@ -10,6 +10,7 @@ Where things live in the [kettlelinux repository](https://github.com/kettlelinux
 | `scripts/build-kernel.sh` | fetch, patch (`--fuzz=0`), config (asserts every fragment option survived), LLVM cross-build → `out/kernel/` |
 | `scripts/refresh-patches.sh` | rebase the stack's context onto a new pinned kernel |
 | `scripts/mirror-repos.sh` | freeze Valve's deckard repos into `cache/mirror/` (what our builds use, or `--full`); builds install from it once it exists, or from `KETTLE_MIRROR=<url>` |
+| `scripts/check-valve-updates.sh` | what Valve changed in its repos since the mirror, for the packages our builds use, and any newer hotfix release line; exits 1 when there is something to take |
 | `scripts/build-image.sh` | rootless release build for one device (`KETTLE_DEVICE`): deckard packages via pacman in a user namespace (qemu binfmt) → system image, SD card image (SteamOS A/B layout) and signed update bundle, `out/kettle-BUILDID-<device>.{img,raucb,castr}` |
 | `scripts/publish-update.sh` | add a build to the update server tree (`out/update-server`, static files, one update variant per device) with Valve's own server tool |
 | `scripts/upload-update.sh`, `scripts/upload-image.sh` | upload the update tree, and a release's SD card image with its notes, to the bucket behind updates.kettlelinux.org |

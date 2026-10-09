@@ -14,6 +14,19 @@ default, `thor` or `rp5`); it can also go in `local.env`. Each build is for one 
 [docs/THOR.md](https://github.com/kettlelinux/kettlelinux/blob/main/docs/THOR.md#building), and the RP5 its U-Boot,
 firmware and audio profile, in [docs/RP5.md](https://github.com/kettlelinux/kettlelinux/blob/main/docs/RP5.md#building).
 
+**Valve's packages** come from three repos in `image/pacman.conf`: a fixed Arch snapshot
+(`core`, `extra`) and deckard's hotfix repo (`release/0.4.x`), which Valve updates in place.
+`scripts/mirror-repos.sh` freezes them, so they only change when we refresh the mirror. Before a
+release:
+```sh
+scripts/check-valve-updates.sh     # what Valve changed that our builds use, and newer release lines
+scripts/mirror-repos.sh --refresh  # take the changes, then rebuild
+```
+The check marks packages we build ourselves `[ours]` (our repo comes first, so Valve's update
+waits until our PKGBUILD moves to it) and Valve's kernels and bootloaders `[ignored]`. A refresh
+keeps the database it replaces as `cache/mirror/<repo>/<repo>.db.<date>`; copying it back over
+`<repo>.db` undoes the refresh.
+
 **Releasing** (for each device):
 ```sh
 KETTLE_RELEASE=1 KETTLE_DEVICE=<device> KETTLE_BUILD_ID=YYYYMMDD.N scripts/build-image.sh
