@@ -6,9 +6,16 @@ The AYN Thor has the same SoC as the Odin 2 Portal (Snapdragon 8 Gen 2), so Kett
 - **Desktop Mode** uses both screens, the bottom one centred under the top one, each touchscreen on its own screen.
 
 ## The Performance app
-Always open on the bottom screen in Game Mode, and reopened if it's closed or crashes:
-- **Readings**: the game's frame rate, frame time, 1% low and a frame-time graph of the last 10 seconds (with the rate before frame generation when it's on), power draw against the TDP limit, battery and time left, CPU load and clocks, GPU clock and load, temperatures, fan, memory, and the performance profile. The overlay doesn't need to be on.
-- **Settings**: the bottom screen's brightness, Steam's performance profile, TDP limit and GPU clock, and the fan and CPU settings of Game Settings' Perf tab, for the running game or all games. They are the same settings Quick Access has: a change on either side shows on the other.
+Always open on the bottom screen in Game Mode, and reopened if it's closed or crashes. Its four tabs are along its bottom edge:
+
+| <img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/thor-stats.jpg" width="200" alt="Stats tab"> | <img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/thor-trackpad.jpg" width="200" alt="Trackpad tab"> | <img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/thor-keyboard.jpg" width="200" alt="Keyboard tab"> | <img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/thor-settings.jpg" width="200" alt="Settings tab"> |
+|:-:|:-:|:-:|:-:|
+| Stats | Trackpad | Keyboard | Settings |
+
+- **Stats**: the game's frame rate, frame time, 1% low and a frame-time graph of the last 10 seconds (with the rate before frame generation when it's on), power draw against the TDP limit, battery and time left, CPU load and clocks, GPU clock and load, temperatures, fan, memory, and the performance profile. The overlay doesn't need to be on.
+- **Trackpad**: the bottom screen as a mouse for the top one, over Steam and the game. One finger moves the pointer, a tap clicks (two fingers: right click), two fingers scroll, and Left and Right buttons along the bottom stay down while touched.
+- **Keyboard**: a US PC keyboard, Esc and F1-F12 to the arrow keys. Keys are down while touched, so they hold in games; Shift, Ctrl and Alt latch for the next key.
+- **Settings**: the top screen's refresh rate (all games', and the running game's own), the bottom screen's brightness and 30 Hz, the trackpad's speed, Steam's performance profile, TDP limit and GPU clock, Auto TDP and the fan and CPU settings of Game Settings' Perf tab (for the running game or all games), and charging (charge limit, charge speed). They are the same settings Quick Access has: a change on either side shows on the other.
 
 ## Controls
 - The pad appears to Steam as a Steam Deck controller, as on the Portal. The **AYN key** opens Steam's Quick Access menu.
