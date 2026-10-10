@@ -15,7 +15,7 @@ default, `thor` or `rp5`); it can also go in `local.env`. Each build is for one 
 firmware and audio profile, in [docs/RP5.md](https://github.com/kettlelinux/kettlelinux/blob/main/docs/RP5.md#building).
 
 **Valve's packages** come from three repos in `image/pacman.conf`: a fixed Arch snapshot
-(`core`, `extra`) and deckard's hotfix repo (`release/0.4.x`), which Valve updates in place.
+(`core`, `extra`) and deckard's hotfix repo (`release/0.5.x`), which Valve updates in place.
 `scripts/mirror-repos.sh` freezes them, so they only change when we refresh the mirror. Before a
 release:
 ```sh

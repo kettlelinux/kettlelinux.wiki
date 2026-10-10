@@ -19,7 +19,7 @@ Where things live in the [kettlelinux repository](https://github.com/kettlelinux
 | `server/crash-reports/` | the crash report server, a Cloudflare Worker and R2 bucket at crash.kettlelinux.org ([[Crash Reports]]) |
 | `docs/` | install (and the RP5's), updates, testing, internal install, crash reports, the Thor, the RP5, adding a device |
 | `scripts/mkbootimg.py` | Android boot.img v0 writer (byte-identical to AOSP mkbootimg for our args) |
-| `image/` | `pacman.conf` (deckard `mash-20240428.1` + `release-0.4` hotfixes), `packages.txt` |
+| `image/` | `pacman.conf` (deckard `mash-20240428.1` + `release-0.5` hotfixes), `packages.txt` |
 | `device/common/overlay/` | files every image gets: sessions, Kettle's scripts, s2idle, first-boot grow, sshd |
 | `device/<device>/` | what only that device's image gets: `device.conf` (name, device tree, update compatible, gamepad settings; also installed as `/usr/lib/kettle/device.conf`), `packages.txt`, `overlay/` (Game Mode's screen setup, desktop screen layout, Steam's device file); see [docs/PORTING.md](https://github.com/kettlelinux/kettlelinux/blob/main/docs/PORTING.md) |
 | `scripts/build-packages.sh` | rootless makepkg in an aarch64 chroot → local `[kettle]` repo (installed ahead of Valve's); downloaded sources are kept in `cache/src/<name>/` and reused |

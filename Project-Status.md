@@ -35,6 +35,10 @@ What works, what is built but not yet tried on hardware, and what is still to do
       (`rauc install` over SSH on an internal install, 20260929.1); Steam's *Check for updates* installed the
       published 20260929.2 and 20261001.1 on an internal install
 - [x] Mirror the pinned deckard repos locally (Valve prunes snapshots; the hotfix repo isn't a snapshot at all): `scripts/mirror-repos.sh`
+- [x] Valve's deckard hotfix line 0.5.x (20261009.3-5): WirePlumber 0.5.18, turnip drirc for UE5, gamescope 3.16.30;
+      `scripts/check-valve-updates.sh` reports what Valve changes after the mirror
+- [x] A740 GPU freeze (GMU timeouts): kernel 1350/1351, verified on the Portal; in 20261009.3-4
+- [x] Gyro and accelerometer for Steam Input on the Portal and Thor (hexagonrpcd, libssc, kettle-motion); in 20261009.3-4
 
 ## Built, not yet tested on hardware
 - [ ] Firefox hardware video decoding (iris: H.264, HEVC, VP9, AV1) through `ffmpeg-v4l2`: checked on a Thor,
