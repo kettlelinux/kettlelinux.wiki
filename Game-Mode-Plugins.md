@@ -23,7 +23,10 @@ game.
 
 Decky Loader runs natively (system Python, `plugin_loader.service`) with its self-updater
 patched out; our plugins sit in `/usr/share/decky/plugins` and are linked into
-`~/homebrew/plugins`.
+`/home/.kettle/decky/plugins`. That folder, where Decky's store installs plugins too, belongs
+to root and is outside the home directory: Decky runs whatever is in it (as root, if a plugin
+asks), and Game Mode's reset, SSH and bootloader actions trust Decky's plugins, so nothing
+running as the user may add one. Each plugin's settings, data and logs stay in `~/homebrew`.
 
 - **Frame Gen** (Game Settings' tab; `packages/kettle-framegen`, ours; Proton ARM64 games use the native
   Vulkan loader, so an aarch64 Vulkan layer covers them). It runs on the game's own VkDevice.
