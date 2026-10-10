@@ -28,6 +28,13 @@ to root and is outside the home directory: Decky runs whatever is in it (as root
 asks), and Game Mode's reset, SSH and bootloader actions trust Decky's plugins, so nothing
 running as the user may add one. Each plugin's settings, data and logs stay in `~/homebrew`.
 
+Game Mode can't ask for a password, so turning SSH on, erasing everything (Device Settings or
+Steam's Factory Reset) and updating the ROCKNIX ABL wait instead for **Volume Up and Volume Down
+held together for a second**, within 30 seconds; Device Settings shows a notification saying so,
+and the desktop's Reset Kettle window too. Root checks the device's own buttons
+(`/usr/lib/kettle/confirm-keys`), which no program running as the user can press in its place,
+whereas a dialog could be clicked by one. From a terminal, `sudo` asks for the password instead.
+
 - **Frame Gen** (Game Settings' tab; `packages/kettle-framegen`, ours; Proton ARM64 games use the native
   Vulkan loader, so an aarch64 Vulkan layer covers them). It runs on the game's own VkDevice.
   Each presented frame is copied to a history, a luma pyramid gives block motion between it
