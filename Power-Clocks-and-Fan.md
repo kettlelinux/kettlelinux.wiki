@@ -30,10 +30,14 @@ the remote one and write the same files. It matches on DMI when U-Boot's EFI pro
   (kernel patch 40-kettle/1190, `constant_charge_current`): 0 at the limit. The RP5's PM8150B
   gets `charge_behaviour` (inhibit-charge at the limit) and `constant_charge_current` from
   patch 21-sm8250/0115. Stopping kettle-powerd puts charging back at the device's own current.
-- **Fan control** (FanControl1): 0 keeps the device tree curve whatever the Power plugin says.
+- **Fan control** (FanControl1): 0 keeps the device tree curve whatever Game Settings says.
 
-**Power plugin** (`kettle-decky-power`): what Steam has no UI for, per game or for all games,
-applied while the game runs (the plugin reports the running game to kettle-powerd):
+**Game Settings' Perf tab and Device Settings** (`kettle-decky-game-settings`,
+`kettle-decky-device-settings`, which replaced the Power plugin): what Steam has no UI
+for. Per game or for all games (**All games** in Game Settings' picker), applied while the game
+runs (Device Settings reports the running game to kettle-powerd): the fan, the CPU and Auto TDP,
+and a game's own refresh rate. In Device Settings' Power tab: the battery and the all-games refresh
+rate; its Diagnostics window has the readout.
 - fan: automatic (the kernel's step_wise curve from the DTS), a custom curve (6 points, linear
   in between, slows down only 3 °C below a point), or a fixed speed; full speed from 90 °C
   either way. Custom settings switch the fan's thermal zones to the `user_space` governor
@@ -41,8 +45,8 @@ applied while the game runs (the plugin reports the running game to kettle-power
   last level. `ExecStopPost=kettle-powerd --restore` does the same if the daemon dies;
 - the prime core on/off, 1–4 performance cores online, and a max clock per cluster;
 - a live readout (draw, battery, hottest fan zone, fan RPM, clocks, GPU busy, what Steam has
-  set);
-- Battery, at the top: the charge limit, a charge speed (Fast, Balanced or Slow) and a Custom
+  set), in Device Settings' Diagnostics window;
+- Battery (Device Settings' Power tab): the charge limit, a charge speed (Fast, Balanced or Slow) and a Custom
   charge current slider.
 - Fan while charging asleep (Battery section, off by default): a fan speed kettle-powerd writes to
   pwm-fan's `pwm1_sleep_charging` (kernel 40-kettle/1300), used only while the device charges in
@@ -52,9 +56,9 @@ applied while the game runs (the plugin reports the running game to kettle-power
   40-kettle/1330 and 1340), the Thor 60 and 120. A picked rate is held in games and the Steam UI
   alike (`refresh_hz`, gamescope 0023). **Auto** holds none: each stop of Steam's frame limit
   slider runs at the rate Steam labels it with (gamescope 0024 `auto_refresh_max_hz` caps it at
-  120 Hz with no limit or in the Steam UI). 120 Hz is the default. The per-game section can give
-  a game its own rate, or Auto, held while it runs (`refresh-rates.json` in the plugin's settings).
-  The Thor's bottom screen runs at 60 or 30 Hz from Quick Access > Screens;
+  120 Hz with no limit or in the Steam UI). 120 Hz is the default. Game Settings' Perf tab can give
+  a game its own rate, or Auto, held while it runs (`refresh-rates.json` in `kettle-power`'s settings folder).
+  The Thor's bottom screen runs at 60 or 30 Hz from Device Settings' Screens tab;
 - Auto TDP (per game, off by default): kettle-powerd lowers the CPU budget ladder and GPU caps
   while the game holds Steam's frame rate limit (or the refresh rate without one), reading the
   frame rate from mangoapp, and raises a cap as soon as the game falls short (2 s under 95% of the
@@ -64,11 +68,11 @@ applied while the game runs (the plugin reports the running game to kettle-power
 
 **Power applet** (`kettle-power-applet`, Desktop Mode): Power (a speedometer) in Plasma's
 system tray, in by default, with a readout, the profile, TDP limit and GPU clock Steam has
-in Quick Access > Performance, and the Power plugin's fan and CPU core settings. Desktop Mode
+in Quick Access > Performance, and Game Settings' fan and CPU core settings. Desktop Mode
 has settings of its own, as a game has in Game Mode:
 - fan and CPU: the applet makes `desktop` kettle-powerd's active game, so what is set here is
   kept under that key; until something is, Game Mode's all-games settings apply, and **Use
-  Game Mode's Settings** goes back to them. When the desktop ends, the Power plugin sets the
+  Game Mode's Settings** goes back to them. When the desktop ends, Device Settings sets the
   active game again as Game Mode starts;
 - profile, TDP limit, GPU clock: device-wide in kettle-powerd, and Steam sets its own again in
   Game Mode, so the applet keeps the desktop's in `~/.config/kettle-powerrc` and sets them

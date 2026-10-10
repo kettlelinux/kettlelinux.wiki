@@ -10,9 +10,9 @@ Each device gets its own image and its own updates, built from the same sources.
 
 **Using Kettle**
 - [[Desktop Mode]]: the desktop in Game Mode, gamepad controls, Kettle Welcome, Gaming Extras, Battle.net, Firefox
-- [[Game Mode Plugins]]: Frame Generation, Upscaling, Game Settings, Lights, Welcome
+- [[Game Mode Plugins]]: Game Settings (frame generation, upscaling), Device Settings (lights, gyro, diagnostics), the Welcome tour
 - [[Power, Clocks and Fan|Power-Clocks-and-Fan]]: TDP, profiles, GPU clock, fan curves, charge limit and speed, the Power applet
-- [[Game Stores]]: Epic Games, GOG and Amazon Games in Game Mode, shared with Heroic
+- [[Game Stores]]: Epic Games, GOG, Amazon Games and Battle.net in Game Mode, Flathub and Android games
 - [[Games Outside Steam]]: ARM64EC Wine, FEX, DXVK/vkd3d-proton, Lutris, Heroic
 - [[Android Games]]: Android games in Steam through Lepton
 - [[Crash Reports]]: what's recorded when something crashes, and sharing a report

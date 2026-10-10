@@ -1,7 +1,8 @@
 Kettle runs Android games in Steam through **Lepton**, the Android compatibility layer Valve made for the Steam Frame. An Android game added to Steam is set to the compatibility tool **Lepton (Kettle)** and plays in Game Mode like any other game, with the built-in controls (Steam Input's virtual gamepad is passed into Android).
 
 ## Adding games
-In Desktop Mode, open **Kettle Welcome**, then **Android**:
+In Game Mode, Quick Access > **Game Stores** > **Android games** adds an APK file or a game from
+F-Droid. In Desktop Mode, open **Kettle Welcome**, then **Android**:
 - **Add an APK file** you already have. `.xapk` and `.apks` bundles work too: their split APKs and OBB data are installed together.
 - **Search F-Droid** and add a game from there.
 - **Google Play** (optional, off until you sign in): sign in with a Google account in Firefox, then search and download games. This uses [apkeep](https://github.com/EFForg/apkeep), a downloader Google doesn't support, and Google may restrict accounts it finds using one, so a second Google account is the safer choice.

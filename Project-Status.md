@@ -23,7 +23,7 @@ What works, what is built but not yet tried on hardware, and what is still to do
 - [x] Game Stores plugin ([[Game Stores]]): Epic, GOG and Amazon sign-in, install, update and play from Steam;
       cloud saves and DLC for Epic and GOG (tested on the Portal with one game per store)
 - [x] Power: kettle-powerd (TDP budget, profiles, GPU clock, fan control via steamos-manager remotes.d)
-      + Power plugin (per-game fan curve, core parking), in Steam's own Performance panel, on the charger
+      + per-game fan curve and core parking (Game Settings' Perf tab), in Steam's own Performance panel, on the charger
       and on battery. Charge limit and charge speed on the Portal, Thor and RP5, held by kettle-powerd
 - [x] Desktop Mode Power applet (system tray: profile, TDP, GPU clock, fan, CPU cores)
 - [x] Suspend: s2idle (wake sources, rsinput/Wi-Fi/panel resume); under 1 W draw idle (6% battery over 8 hours),
@@ -43,7 +43,7 @@ What works, what is built but not yet tried on hardware, and what is still to do
 - [ ] microSD libraries: a card put in is mounted and added to Steam as a library
 - [x] Steam UI at 60 Hz with no game open, and 60 Hz under a 30/60 fps cap (gamescope 0019-0021): Steam UI idle
       1.58 -> 1.45 W; the boot GPU bus vote dropped once the GMU votes (1.8 -> 1.62 W); USB controller runtime PM
-- [x] Lights plugin and kettle-ledd: stick rings and the Portal's power button light (modes, charging; sleep checked for the power light)
+- [x] Lights (Device Settings) and kettle-ledd: stick rings and the Portal's power button light (modes, charging; sleep checked for the power light)
 - [x] AYN's U-Boot in the loader partition (`u-boot-ayn`)
 - [ ] Game Settings ([[Game Mode Plugins]]) and the game database: checked on a Thor; engine detection, FEX
       suggestions, verified settings applied automatically
@@ -62,7 +62,7 @@ profile, power description and update stream ([[AYN Thor]], [docs/THOR.md](https
 - [x] Each touchscreen on its own screen in the desktop
 - [x] Internal install (running on one)
 - [ ] The bottom screen in Game Mode: leased to its own gamescope with Plasma Mobile's shell and the Performance app;
-      Quick Access > Screens
+      Device Settings > Screens
 - [ ] ROCKNIX ABL boot, faster microSD mode (SDR104), lid and power button by hand, headphones, power on battery
 
 ## Retroid Pocket 5
