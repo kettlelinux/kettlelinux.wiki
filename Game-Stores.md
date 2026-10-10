@@ -6,7 +6,7 @@ genres, emulators, audio and video, utilities and more; RetroArch comes pointed 
 cores), and adds **Android** games from F-Droid or an APK file ([[Android Games]]). It's in Quick
 Access > Game Stores.
 
-<img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/stores.jpg" width="720">
+<img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/stores.jpg" alt="The Game Stores window" width="720">
 
 - **Signing in**: each store's login page opens in Steam's own browser, with the on-screen
   keyboard and any captcha the store asks for.

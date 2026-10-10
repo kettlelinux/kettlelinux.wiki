@@ -5,7 +5,7 @@ game.
 
 | Game Settings | Device Settings | Quick Access |
 |:-:|:-:|:-:|
-| <img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/gs-compat.jpg" width="220"> | <img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/ds-power.jpg" width="220"> | <img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/plugins.jpg" width="220"> |
+| <img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/gs-compat.jpg" alt="Game Settings' Compat tab" width="220"> | <img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/ds-power.jpg" alt="Device Settings' Power tab" width="220"> | <img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/plugins.jpg" alt="The Quick Access plugin list" width="220"> |
 
 - **Game Settings** is everything set per game, a tab each under a game picker that starts on
   the running game and lists every installed game, so a game can be set up before it's launched:
@@ -140,7 +140,7 @@ patched out; our plugins sit in `/usr/share/decky/plugins` and are linked into
   to Game Stores; the Protons and optional components (`components.json`, pinned sha256,
   unpacked to `~/.local/share/kettle/components/<id>`) to Game Settings' Extras tab.
 
-  <img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/gs-upscale.jpg" width="220"> <img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/gs-framegen.jpg" width="220"> <img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/ds-lights.jpg" width="220">
+  <img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/gs-upscale.jpg" alt="Game Settings' Upscale tab" width="220"> <img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/gs-framegen.jpg" alt="Game Settings' Frame Gen tab" width="220"> <img src="https://raw.githubusercontent.com/kettlelinux/kettlelinux/main/packages/kettle-decky-plugins/welcome/assets/ds-lights.jpg" alt="Device Settings' Lights tab" width="220">
 
 Licensing: kettle-framegen and the plugins are ours (BSD-3-Clause).
 
