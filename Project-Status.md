@@ -39,6 +39,9 @@ What works, what is built but not yet tried on hardware, and what is still to do
       `scripts/check-valve-updates.sh` reports what Valve changes after the mirror
 - [x] A740 GPU freeze (GMU timeouts): kernel 1350/1351, verified on the Portal; in 20261009.3-4
 - [x] Gyro and accelerometer for Steam Input on the Portal and Thor (hexagonrpcd, libssc, kettle-motion); in 20261009.3-4
+- [x] 20261011.1-3: Frame Gen always 2× at a held refresh rate, games at LOW GPU priority (Steam's UI smooth in game),
+      Amethyst Mod Manager and Game Stores' Installed tab, the Portal without its 50 Hz "100 Hz" mode, the RP5's
+      charge_now/charge_full (MangoHud battery time); tested on all three devices
 
 ## Built, not yet tested on hardware
 - [ ] Firefox hardware video decoding (iris: H.264, HEVC, VP9, AV1) through `ffmpeg-v4l2`: checked on a Thor,

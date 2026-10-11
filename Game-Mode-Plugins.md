@@ -38,8 +38,8 @@ whereas a dialog could be clicked by one. From a terminal, `sudo` asks for the p
 - **Frame Gen** (Game Settings' tab; `packages/kettle-framegen`, ours; Proton ARM64 games use the native
   Vulkan loader, so an aarch64 Vulkan layer covers them). It runs on the game's own VkDevice.
   Each presented frame is copied to a history, a luma pyramid gives block motion between it
-  and the previous frame (coarse to fine, vectors centred between the two frames), and 1–3
-  in-between frames are warped from both, each pixel choosing between neighbouring block
+  and the previous frame (coarse to fine, vectors centred between the two frames), and one
+  in-between frame is warped from both, each pixel choosing between neighbouring block
   vectors and zero by how well a three-pixel strip matches (keeps motion edges and HUDs
   clean), then presented ahead of the real one with FIFO. On a scene cut (most blocks
   unmatched) the generated frames are the nearer real frame instead of a blend. Loaded only
@@ -51,22 +51,24 @@ whereas a dialog could be clicked by one. From a terminal, `sudo` asks for the p
   flow scale 0.5) and Deep Rock Galactic, and on a desktop RADV GPU (Vulkan validation and
   sync validation clean, 8- and 10-bit swapchains).
 
-  On/off; multiplier **Auto** (the layer picks the fewest generated frames that fill the
-  display, and paces the game itself), 2× or 3×; **Low latency** (holds the game until its
-  previous frame is on screen: less input lag, may lower the frame rate); flow scale (0.5 by default: 0.8 doubles the motion cost on the
-  Adreno 740 for no visible gain), V-Sync (FIFO) pacing, swapchain image count, gamescope WSI
-  bypass. Settings live in `games.json` (in `kettle-framegen`'s settings folder). Multiplier and
-  flow scale apply live.
-  The base frame rate is capped
-  per game inside the renderer (`DXVK_CONFIG` `dxgi/d3d9.maxFrameRate`, `VKD3D_FRAME_RATE`):
-  Steam's own limiter is enforced by gamescope on every presented frame, generated ones
-  included, so it halves the real frame rate. The default, **Auto**, measures each game: our
-  mangoapp (`packages/mangohud` 0005) writes the focused app's frame rate to
-  `$XDG_RUNTIME_DIR/kettle-fps`, the plugin divides it by the multiplier while the layer is
-  loaded, and after each session picks the highest evenly paced cap the game held (refresh a
-  multiple of cap × multiplier: 60/30/20/15 at 2× on 120 Hz), probing one step up when it sat
-  at its cap and not retrying steps it couldn't hold. 3×/4× from a ~30 fps base warp visibly,
-  so the multiplier stays the user's choice. (An lsfg-vk engine, needing the user's own
+  The HUD is held where the scene shows through it, and HUD content that slides (a compass,
+  for one) follows its own motion rather than the scene's.
+
+  It always generates 2×, because the layer shows each generated frame and the real one back
+  to back with FIFO, so pacing is only even at refresh = 2 × base. The tab offers as base frame
+  rates half of each refresh rate the panel has, 25 fps and up (Portal 25, 30, 60, 72, 82;
+  Thor 30, 60), 30 by default, and holds that refresh rate while the game runs (Frame Gen's
+  rate, else the game's own, else the all-games one; the Perf tab's per-game rate is locked
+  while Frame Gen is on). The display holds the game to its base rate, so no DXVK/vkd3d frame
+  cap is written (ones older versions wrote are cleared). Also: flow scale (0.5 by default:
+  0.8 doubles the motion cost on the Adreno 740 for no visible gain), swapchain image count,
+  gamescope WSI bypass. Settings live in `games.json` (in `kettle-framegen`'s settings folder);
+  older ones carry over (a cap the panel has becomes its rate, anything else the nearest rate
+  below). Turned off while a game runs, it writes multiplier 1, since the layer is loaded at
+  launch. The multiplier setting, the automatic cap and its sampler, the V-Sync pacing toggle
+  and Low latency are gone: Low latency made Deep Rock Galactic stutter (the previous frame
+  still waiting at 41-50% of presents).
+  (An lsfg-vk engine, needing the user's own
   Lossless Scaling, was dropped once this one outdid it; the plugin clears the launch options
   it wrote.)
 - **Upscale** (Game Settings' tab): two layers, both per game.

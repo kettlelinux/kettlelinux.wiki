@@ -52,7 +52,7 @@ rate; its Diagnostics window has the readout.
   pwm-fan's `pwm1_sleep_charging` (kernel 40-kettle/1300), used only while the device charges in
   s2idle; offered where the kernel has the attribute;
 - Refresh rate (Portal, and the Thor's top screen), from the device's
-  `/usr/lib/kettle/refresh-rates`: the Portal has 50, 60, 100, 120, 145 and 165 Hz (kernel
+  `/usr/lib/kettle/refresh-rates`: the Portal has 50, 60, 120, 145 and 165 Hz (its 100 Hz mode ran at 50 Hz and was dropped) (kernel
   40-kettle/1330 and 1340), the Thor 60 and 120. A picked rate is held in games and the Steam UI
   alike (`refresh_hz`, gamescope 0023). **Auto** holds none: each stop of Steam's frame limit
   slider runs at the rate Steam labels it with (gamescope 0024 `auto_refresh_max_hz` caps it at
@@ -88,4 +88,11 @@ steamos-manager 26.4.1 deadlocks when a remote interface's service restarts, so 
 Debugging: `busctl introspect org.kettlelinux.Power1 /org/kettlelinux/Power1`,
 `busctl call org.kettlelinux.Power1 /org/kettlelinux/Power1 org.kettlelinux.Power1 GetStatus`,
 `steamosctl get-all-properties` (what Steam sees), `journalctl -u kettle-powerd`.
+
+**GPU priority in games** (`packages/kettle-gpu-priority`): `VK_LAYER_KETTLE_game_priority` gives a
+game's Vulkan queues LOW global priority (ring 3 of the A740's four preemptible rings), so Steam's
+UI, Xwayland and mangoapp preempt it and gamescope keeps ring 0. It's on through
+`KETTLE_GAME_LOWPRIO=1`, which `steam.service` adds to `gfx.txt`, the games' environment only.
+Over Skyrim (Portal, 60 Hz, 60 fps limit) Quick Access went from 16-49 fps (p95 33-49 ms) to a
+steady 60 (p95 17 ms). Raising the UI instead (`TU_DEBUG=hiprio`) froze the menus, so it isn't used.
 

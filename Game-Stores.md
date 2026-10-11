@@ -23,5 +23,14 @@ Access > Game Stores.
 - **Shared with Heroic**: the plugin uses Heroic's store tools (legendary, gogdl and nile, built
   for ARM64) and Heroic's config, so desktop Heroic sees the same sign-ins and installed games.
 
+- **Installed** (tab and Quick Access button): everything installed through Game Stores, with
+  its size, Update (and Update all) and Uninstall; Android games too where Lepton is installed.
+- **Mod Manager** (tab and Quick Access button): adds Amethyst Mod Manager (MO2-style: Nexus
+  Collections, Wabbajack lists, LOOT, about 100 games; finds games in Steam, Heroic and Lutris)
+  to Steam once, as the nested desktop with the app started in it, and starts it. Built from
+  source (`packages/amethyst-mod-manager`, with libloot and our PySide6 6.8.0).
+- **Flathub apps that aren't games** open in the nested desktop, with the desktop's controller
+  layout; an app's page has an "Open in the desktop" toggle.
+
 How it works, file by file, and what isn't done yet:
 [docs/GAME-STORES.md](https://github.com/kettlelinux/kettlelinux/blob/main/docs/GAME-STORES.md).
