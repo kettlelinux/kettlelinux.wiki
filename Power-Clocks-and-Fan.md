@@ -59,7 +59,7 @@ rate; its Diagnostics window has the readout.
   120 Hz with no limit or in the Steam UI). 120 Hz is the default. Game Settings' Perf tab can give
   a game its own rate, or Auto, held while it runs (`refresh-rates.json` in `kettle-power`'s settings folder).
   The Thor's bottom screen runs at 60 or 30 Hz from Device Settings' Screens tab;
-- Auto TDP (per game, off by default): kettle-powerd lowers the CPU budget ladder and GPU caps
+- Auto TDP (per game, on by default since 2026-10-15; off per game or for all games in Game Settings > Perf): kettle-powerd lowers the CPU budget ladder and GPU caps
   while the game holds Steam's frame rate limit (or the refresh rate without one), reading the
   frame rate from mangoapp, and raises a cap as soon as the game falls short (2 s under 95% of the
   target) on a unit at its limit. A step that made the game fall short is kept off for 60 s,
