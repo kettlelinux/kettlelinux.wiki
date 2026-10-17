@@ -4,6 +4,8 @@
 - [[AYN Thor]]
 - [[AYN U-Boot]]
 - [[Retroid Pocket 5]]
+- [[Retroid Pocket Nova]]
+- [[KONKR Pocket FIT Elite]]
 
 **Using Kettle**
 - [[Desktop Mode]]

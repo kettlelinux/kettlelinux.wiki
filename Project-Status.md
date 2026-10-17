@@ -82,6 +82,18 @@ fragment, U-Boot, firmware, audio profile, controller profile and power descript
 - [ ] A Visionox unit and the `visionox` marker file; ROCKNIX's ABL; internal install; sleep; rumble; headphones and
       DisplayPort audio; power on battery; charger readings
 
+## Retroid Pocket Nova
+- [x] Boots from SD and internal storage through ROCKNIX's ABL; A/B updates; screen, touch, brightness, speakers,
+      stick lights, Wi-Fi, Bluetooth, every button, the gyro (its own ADSP firmware, copied from Android), charge
+      limit and speeds, fan, profiles, deep sleep (20261016.4-6); first public build 20261016.25
+- [ ] Headphones and microphone, lowest brightness, the TDP range under a game, a full discharge on its battery profile
+
+## KONKR Pocket FIT Elite
+- [x] Boots from SD and internal storage through ROCKNIX's SM8750 ABL; A/B updates; screen, touch, Adreno 830
+      (Turnip), controls, speakers, Wi-Fi, Bluetooth, fan, charge limit and speeds, sleep (20/20, overnight) and deep
+      sleep at 14 mA (20261015-16); first public build 20261016.24
+- [ ] The intermittent WCN7860 loss, gyro (ADSP Sensor Core), haptics, stick lights, headphones, DisplayPort audio
+
 ## Multiple devices
 - [x] One set of sources, one image per device: `device/<name>/` holds what is only that device's (settings,
       overlay, packages); shared scripts read the device's settings instead of checking which device they run on

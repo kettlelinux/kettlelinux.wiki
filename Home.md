@@ -1,10 +1,12 @@
-Welcome to the Kettle Linux wiki. Kettle Linux is a SteamOS-like distro for the AYN Odin 2 Portal, the AYN Thor and the Retroid Pocket 5. The [README](https://github.com/kettlelinux/kettlelinux#readme) gives an overview; these pages have the details. Downloads and release notes for each device are on [kettlelinux.org](https://kettlelinux.org).
+Welcome to the Kettle Linux wiki. Kettle Linux is a SteamOS-like distro for the AYN Odin 2 Portal and Thor, the Retroid Pocket 5 and Nova, and the KONKR Pocket FIT Elite. The [README](https://github.com/kettlelinux/kettlelinux#readme) gives an overview; these pages have the details. Downloads and release notes for each device are on [kettlelinux.org](https://kettlelinux.org).
 
 **Devices**
 - AYN Odin 2 Portal: the device Kettle started on
 - [[AYN Thor]]: two screens; public test builds since 20260929.3
 - [[AYN U-Boot]]: download AYN's U-Boot for the Portal and Thor, if the `loader` partition was erased
 - [[Retroid Pocket 5]]: Snapdragon 865; first public test build 20261001.5
+- [[Retroid Pocket Nova]]: the Portal's chip in a 4:3 handheld; first public test build 20261016.25
+- [[KONKR Pocket FIT Elite]]: Snapdragon 8 Elite; first public test build 20261016.24
 
 Each device gets its own image and its own updates, built from the same sources.
 
